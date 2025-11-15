@@ -14,23 +14,28 @@ module HighlightingProvider =
         [| "comment"; "string"; "keyword"; "number"; "regexp"; "operator"; "namespace";
            "type"; "struct"; "class"; "interface"; "enum"; "enumMember"; "typeParameter"; "function";
            "member"; "macro"; "variable"; "parameter"; "property"; "label";
-           "storage"
-           "procedure"
-           "keywordControl"
-           "keywordSymbol"
-           "operatorArithmetic"
-           "operatorAssignment"
-           "operatorComparison"
-           "operatorRelational"
-           "punctuationTerminatorStatement"
-           "punctuationSeparatorColon"
-           "interpolationBegin"
-           "interpolationEnd"
-           "constantNumericInteger"
+           "storage";
+           "procedure";
+           "keywordControl";
+           "keywordSymbol";
+           "operatorArithmetic";
+           "operatorAssignment";
+           "operatorComparison";
+           "operatorRelational";
+           "punctuationTerminatorStatement";
+           "punctuationSeparatorColon";
+           "interpolationBegin";
+           "interpolationEnd";
+           "constantNumericInteger";
            "metaBraceSquare"
        |]
-    // TODO: а еще есть [tokenModifiersLegend](https://github.com/microsoft/vscode-extension-samples/blob/f2a57780639bce99099d5128db2d3be83012d0c0/semantic-tokens-sample/src/extension.ts#L14)
-    let legend = SemanticTokensLegend(tokenTypes)
+
+    let tokenModifiers =
+        [| "declaration"; "definition"; "readonly"; "static"; "deprecated";
+           "abstract"; "async"; "modification"; "documentation"; "defaultLibrary"
+       |]
+
+    let legend = SemanticTokensLegend(tokenTypes, tokenModifiers)
 
     let provider =
         { new DocumentSemanticTokensProvider
@@ -48,8 +53,9 @@ module HighlightingProvider =
                         )
                         return builder.build()
                     | Error x ->
-                        vscode.window.showErrorMessage x |> ignore
-                        return null
+                        // Log error to console instead of showing popup to avoid interrupting user workflow
+                        Fable.Import.Node.Globals.console.error("Highlighting error:", x)
+                        return builder.build()
                 } |> unbox
         }
 

@@ -47,7 +47,7 @@ module DTO =
 
     type WorkspaceLoadRequest = { Files : string[]; DisableInMemoryProjectReferences: bool }
 
-    type DocumentationForSymbolReuqest = {XmlSig: string; Assembly: string}
+    type DocumentationForSymbolRequest = {XmlSig: string; Assembly: string}
 
     type OverloadSignature =
         { Signature : string
@@ -347,7 +347,7 @@ module DTO =
        | GenericError
        | ProjectNotRestored of ErrorDataTypes.ProjectNotRestoredData
        | ProjectParsingFailed of ErrorDataTypes.ProjectParsingFailedData
-       | LangugageNotSupported of ErrorDataTypes.LanguageNotSupportedData
+       | LanguageNotSupported of ErrorDataTypes.LanguageNotSupportedData
 
     type UnusedDeclaration =
         { Range : Range
